@@ -29,6 +29,8 @@ jobs:
           NPM_CONFIG_CACHE: ${{ runner.temp }}/cofoundry-npm-cache
         run: |
           printf 'NPM_CONFIG_CACHE=%s\n' "$NPM_CONFIG_CACHE" >> "$GITHUB_ENV"
+          verified_node=$(bash scripts/prepare-hosted-node.sh)
+          export PATH="$verified_node:$PATH"
           bin="$(node scripts/build-toolchain.mjs --print-bin)"
           printf '%s\n' "$bin" >> "$GITHUB_PATH"
           "$bin/npm" run verify:build-toolchain
@@ -56,6 +58,8 @@ jobs:
           NPM_CONFIG_CACHE: ${{ runner.temp }}/cofoundry-npm-cache
         run: |
           printf 'NPM_CONFIG_CACHE=%s\n' "$NPM_CONFIG_CACHE" >> "$GITHUB_ENV"
+          verified_node=$(bash scripts/prepare-hosted-node.sh)
+          export PATH="$verified_node:$PATH"
           bin="$(node scripts/build-toolchain.mjs --print-bin)"
           printf '%s\n' "$bin" >> "$GITHUB_PATH"
           "$bin/npm" run verify:build-toolchain
@@ -83,6 +87,8 @@ jobs:
           NPM_CONFIG_CACHE: ${{ runner.temp }}/cofoundry-npm-cache
         run: |
           printf 'NPM_CONFIG_CACHE=%s\n' "$NPM_CONFIG_CACHE" >> "$GITHUB_ENV"
+          verified_node=$(bash scripts/prepare-hosted-node.sh)
+          export PATH="$verified_node:$PATH"
           bin="$(node scripts/build-toolchain.mjs --print-bin)"
           printf '%s\n' "$bin" >> "$GITHUB_PATH"
           "$bin/npm" run verify:build-toolchain
@@ -120,6 +126,8 @@ jobs:
           NPM_CONFIG_CACHE: ${{ runner.temp }}/cofoundry-npm-cache
         run: |
           printf 'NPM_CONFIG_CACHE=%s\n' "$NPM_CONFIG_CACHE" >> "$GITHUB_ENV"
+          verified_node=$(bash scripts/prepare-hosted-node.sh)
+          export PATH="$verified_node:$PATH"
           bin="$(node scripts/build-toolchain.mjs --print-bin)"
           printf '%s\n' "$bin" >> "$GITHUB_PATH"
           "$bin/npm" run verify:build-toolchain
@@ -167,6 +175,8 @@ jobs:
           NPM_CONFIG_CACHE: ${{ runner.temp }}/cofoundry-npm-cache
         run: |
           printf 'NPM_CONFIG_CACHE=%s\n' "$NPM_CONFIG_CACHE" >> "$GITHUB_ENV"
+          verified_node=$(bash scripts/prepare-hosted-node.sh)
+          export PATH="$verified_node:$PATH"
           bin="$(node scripts/build-toolchain.mjs --print-bin)"
           printf '%s\n' "$bin" >> "$GITHUB_PATH"
           "$bin/npm" run verify:build-toolchain
@@ -197,6 +207,8 @@ jobs:
           NPM_CONFIG_CACHE: ${{ runner.temp }}/cofoundry-npm-cache
         run: |
           printf 'NPM_CONFIG_CACHE=%s\n' "$NPM_CONFIG_CACHE" >> "$GITHUB_ENV"
+          verified_node=$(bash scripts/prepare-hosted-node.sh)
+          export PATH="$verified_node:$PATH"
           bin="$(node scripts/build-toolchain.mjs --print-bin)"
           printf '%s\n' "$bin" >> "$GITHUB_PATH"
           "$bin/npm" run verify:build-toolchain
@@ -224,6 +236,8 @@ jobs:
           NPM_CONFIG_CACHE: ${{ runner.temp }}/cofoundry-npm-cache
         run: |
           printf 'NPM_CONFIG_CACHE=%s\n' "$NPM_CONFIG_CACHE" >> "$GITHUB_ENV"
+          verified_node=$(bash scripts/prepare-hosted-node.sh)
+          export PATH="$verified_node:$PATH"
           bin="$(node scripts/build-toolchain.mjs --print-bin)"
           printf '%s\n' "$bin" >> "$GITHUB_PATH"
           "$bin/npm" run verify:build-toolchain
@@ -302,6 +316,8 @@ jobs:
           NPM_CONFIG_CACHE: ${{ runner.temp }}/cofoundry-npm-cache
         run: |
           printf 'NPM_CONFIG_CACHE=%s\n' "$NPM_CONFIG_CACHE" >> "$GITHUB_ENV"
+          verified_node=$(bash scripts/prepare-hosted-node.sh)
+          export PATH="$verified_node:$PATH"
           bin="$(node scripts/build-toolchain.mjs --print-bin)"
           printf '%s\n' "$bin" >> "$GITHUB_PATH"
           "$bin/npm" run verify:build-toolchain
