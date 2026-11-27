@@ -1,0 +1,17 @@
+.DS_Store
+node_modules
+*.log
+.output
+.nuxt
+.data
+no-include/
+.env
+.idea/
+front-end/.output
+front-end/.nuxt
+front-end/dist
+front-end/playwright-report
+front-end/test-results
+back-end/dist
+*.tsbuildinfo
+public/assets/fonts

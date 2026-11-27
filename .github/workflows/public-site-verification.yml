@@ -1,0 +1,68 @@
+name: Public Site Verification
+
+on:
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: "Public origin to verify."
+        required: true
+        type: string
+        default: "https://cofoundry.jacobdanderson.net"
+      expected_release:
+        description: "Expected COFOUNDRY_RELEASE value exposed by /api/health."
+        required: false
+        type: string
+      expected_commit_sha:
+        description: "Expected COFOUNDRY_COMMIT_SHA value exposed by /api/health."
+        required: false
+        type: string
+      require_deployment_identity:
+        description: "Require at least release or commit identity when expected values are not supplied."
+        required: true
+        type: choice
+        options:
+          - "true"
+          - "false"
+        default: "true"
+  repository_dispatch:
+    types:
+      - cofoundry-deployed
+
+permissions:
+  contents: read
+
+jobs:
+  verify-public-origin:
+    runs-on: ubuntu-latest
+    env:
+      VERIFY_PUBLIC_BASE_URL: ${{ inputs.base_url || github.event.client_payload.base_url || 'https://cofoundry.jacobdanderson.net' }}
+      VERIFY_PUBLIC_EXPECT_RELEASE: ${{ inputs.expected_release || github.event.client_payload.expected_release || '' }}
+      VERIFY_PUBLIC_EXPECT_COMMIT_SHA: ${{ inputs.expected_commit_sha || github.event.client_payload.expected_commit_sha || '' }}
+      VERIFY_PUBLIC_REQUIRE_DEPLOYMENT_IDENTITY: ${{ inputs.require_deployment_identity || github.event.client_payload.require_deployment_identity || 'true' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 26.13.1
+          package-manager-cache: false
+
+      - name: Prepare verified build-only toolchain
+        env:
+          NPM_CONFIG_CACHE: ${{ runner.temp }}/cofoundry-npm-cache
+        run: |
+          printf 'NPM_CONFIG_CACHE=%s\n' "$NPM_CONFIG_CACHE" >> "$GITHUB_ENV"
+          bin="$(node scripts/build-toolchain.mjs --print-bin)"
+          printf '%s\n' "$bin" >> "$GITHUB_PATH"
+          "$bin/npm" run verify:build-toolchain
+
+      - name: Install deps
+        run: npm ci
+
+      - name: Install script policy
+        run: npm run verify:install-scripts
+
+      - name: Verify deployed public origin
+        run: npm run verify:public
